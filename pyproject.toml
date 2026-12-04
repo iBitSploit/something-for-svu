@@ -1,0 +1,39 @@
+[project]
+name = "lecture-studio"
+version = "1.0.0"
+requires-python = ">=3.14"
+authors = [
+    { name = "Ibrahim Shakir", email = "LordCubius@protonmail.com" }
+]
+dependencies = [
+    "flet",
+    "flet-audio",
+    "numpy",
+    "pillow"
+]
+description = "Play Linktivity lecture recordings with synchronized screen playback and chat."
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "Lecture Studio"
+
+[tool.flet.splash]
+color = "#102b2c"
+dark_color = "#102b2c"
+
+[tool.flet]
+org = "dev.flet"
+company = "Ibrahim Shakir"
+copyright = "Copyright (C) 2026 by Ibrahim Shakir"
+product = "Lecture Studio"
+icon_background = "#102b2c"
+desktop_flavor = "full"
+
+[tool.flet.app]
+path = "src"

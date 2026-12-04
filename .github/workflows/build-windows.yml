@@ -18,6 +18,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Must match the Flutter version flet 1.1.4 expects (3.50.2).
+          # A different version makes flet prompt for an install, which hangs/fails in CI.
+          flutter-version: '3.50.2'
           channel: stable
           cache: true
 

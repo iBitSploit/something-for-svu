@@ -64,7 +64,10 @@ if ($LASTEXITCODE -ne 0) { throw "uv sync failed." }
 
 # 4. Build ------------------------------------------------------------------
 Write-Step "Building Windows app (flet build windows)"
-$buildArgs = @('build', 'windows', '-v', '--yes')
+# Force UTF-8 so Flutter's "√" output doesn't crash on the Windows cp1252 console.
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+$buildArgs = @('build', 'windows', '-v', '--yes', '--no-rich-output')
 uv run flet @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "flet build windows failed." }
 

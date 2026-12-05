@@ -64,7 +64,7 @@ if ($LASTEXITCODE -ne 0) { throw "uv sync failed." }
 
 # 4. Build ------------------------------------------------------------------
 Write-Step "Building Windows app (flet build windows)"
-$buildArgs = @('build', 'windows', '-v')
+$buildArgs = @('build', 'windows', '-v', '--yes')
 uv run flet @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "flet build windows failed." }
 
